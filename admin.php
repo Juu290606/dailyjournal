@@ -43,6 +43,7 @@ if (!isset($_SESSION['username'])) {
         }
     </style>
 </head>
+
 <body>
     <!-- nav begin -->
     <nav class="navbar navbar-expand-sm sticky-top" style="background-color: #d4e2b6;">
@@ -67,6 +68,13 @@ if (!isset($_SESSION['username'])) {
                     <li class="nav-item">
                         <a class="nav-link" href="admin.php?page=article">Article</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin.php?page=user">Manajemen User</a>
+                    </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle text-danger fw-bold" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <?= $_SESSION['username']?>
@@ -85,18 +93,27 @@ if (!isset($_SESSION['username'])) {
     <section id="content" class="p-5">
         <div class="container">
             <?php
-            if(isset($_GET['page'])){
-            ?>
-                <h4 class="lead display-6 pb-2 border-bottom border-danger-subtle"><?= ucfirst($_GET['page'])?></h4>
-                <?php
-                include($_GET['page'].".php");
-            }else{
-            ?>
-                <h4 class="lead display-6 pb-2 border-bottom border-danger-subtle">Dashboard</h4>
-                <?php
-                include("dashboard.php");
-            }
-            ?>
+            $page = $_GET['page'] ?? 'dashboard';
+
+            $allowed_pages = [
+            'dashboard',
+            'article',
+            'gallery',
+            'gallery_edit',
+            'user',
+            'user_tambah',
+            'user_edit',
+            'user_hapus'
+    ];
+
+
+    if (in_array($page, $allowed_pages)) {
+            echo '<h4 class="lead display-6 pb-2 border-bottom border-danger-subtle">'.ucfirst($page).'</h4>';
+            include $page . ".php";
+    } else {
+    echo "<h4 class='text-danger'>Halaman tidak ditemukan</h4>";
+}
+?>
         </div>
     </section>
     <!-- content end -->

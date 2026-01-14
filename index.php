@@ -155,6 +155,7 @@
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li class="nav-item"><a class="nav-link fw-semibold" href="#jadwal">Schedule</a></li>
           <li class="nav-item"><a class="nav-link fw-semibold" href="#article">Article</a></li>
+          <li class="nav-item"><a class="nav-link fw-semibold" href="#" id="showGalleryBtn">Gallery</a></li>
           <li class="nav-item"><a class="nav-link fw-semibold" href="#profile">Profile</a></li>
           <li class="nav-item"><a class="nav-link" href="login.php" target="_blank">Login</a></li>
         </ul>
@@ -274,6 +275,42 @@
     </div>
   </section>
 
+  <!-- SECTION: GALLERY -->
+<section id="gallerySection" class="py-5">
+  <div class="container text-center mb-5">
+    <h1 id="galleryTitle">Gallery</h1>
+  </div>
+
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      <?php
+      include "koneksi.php";
+      $query = "SELECT * FROM gallery ORDER BY id DESC";
+      $result = mysqli_query($conn, $query);
+      if (mysqli_num_rows($result) > 0) {
+        while ($data = mysqli_fetch_assoc($result)) {
+      ?>
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <?php if (!empty($data['foto'])) { ?>
+                <img src="img/<?php echo $data['foto']; ?>" class="card-img-top" alt="<?php echo $data['judul']; ?>" style="height:200px; object-fit:cover;">
+              <?php } ?>
+              <div class="card-body">
+                <h5 class="card-title"><?php echo $data['judul']; ?></h5>
+                <p class="card-text text-muted"><?php echo $data['deskripsi']; ?></p>
+              </div>
+            </div>
+          </div>
+      <?php 
+        }
+      } else {
+        echo "<p class='text-center'>Belum ada foto di gallery.</p>";
+      } 
+      ?>
+    </div>
+  </div>
+</section>
+
   <!-- SECTION: PROFILE -->
   <section id="profile" class="py-5">
     <div class="container text-center mb-5">
@@ -297,6 +334,9 @@
     </div>
   </section>
 
+
+
+
   <!-- FOOTER -->
   <footer class="text-center py-3">
     <small>© 2025 Mohammad Juan Tjahja Pratama | Pemrograman Berbasis Web | A11.4314</small>
@@ -316,6 +356,36 @@
     setInterval(tampilWaktu, 1000);
     tampilWaktu();
   </script>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function() {
+  // Tombol Gallery ditekan
+  $('#showGalleryBtn').on('click', function(e) {
+    e.preventDefault();
+
+    const section = $('#gallerySection');
+
+    // Kalau belum tampil, tampilkan
+    if (section.is(':hidden')) {
+      section.slideDown(800, function() {
+        // Scroll halus ke galeri
+        $('html, body').animate({
+          scrollTop: section.offset().top - 70
+        }, 600);
+      });
+    } else {
+      // Kalau sudah tampil, cukup scroll ke situ
+      $('html, body').animate({
+        scrollTop: section.offset().top - 70
+      }, 600);
+    }
+  });
+});
+</script>
+
+
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
